@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>轻贴 · 荒舟造物间</title>
+<link rel="stylesheet" href="style.css">
+<header id="top"><a href="index.html"><b><i>✦</i> 荒舟造物间</b></a><a href="index.html#works">← 返回作品集</a></header>
+<main class="project">
+<section><small>Windows　/　剪贴板工具</small>
+<h1>轻贴</h1><p>复制了好几段文字，想找回前面那一句？轻贴把最近十条不重复的纯文本放进鼠标菜单，选中一条就能粘贴。</p></section>
+<figure>
+<div class="demo">
+<small>粘贴位置</small>
+<output aria-live="polite">选择下方任意一条文字</output>
+<small>最近复制</small>
+<button>一叶孤舟，横渡万古。</button>
+<button>今天的壁纸是雾海。</button>
+<button>面面也在敲键盘。</button>
+</div>
+<figcaption>交互示例 · 不读取或修改系统剪贴板</figcaption>
+</figure>
+<script>
+const buttons = document.querySelectorAll('button');
+buttons.forEach(button => button.onclick = () => {
+  document.querySelector('output').textContent = button.textContent;
+  buttons.forEach(b => b.setAttribute('aria-pressed', b === button));
+});
+</script>
+<article><h2>使用方法</h2><ol><li>打开 QuickPaste.exe，在需要粘贴的地方点一下，放好光标。</li><li>按住 Ctrl 并单击鼠标右键，松开 Ctrl。</li><li>单击一条记录粘贴，或按 Esc 关闭菜单。</li></ol>
+<p>记录只保存在内存中，退出轻贴后清空。复制密码前请暂停记录。系统剪贴板历史仍由 Windows 单独管理。</p>
+<p class="note">本页仅作作品展示，暂未开放下载。</p></article>
+</main>
+<footer><a href="index.html#works">← 全部作品</a><a href="mianmian.html">下一件作品 · 面面 →</a></footer>
+</html>
